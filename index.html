@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SKI Tech Solutions | Web Development, QA & IT Consulting</title>
+    <meta name="description"
+        content="SKI Tech Solutions offers website development, software testing and quality assurance, custom application development, and IT consulting.">
+    <style>
+        :root {
+            --blue: #087CC1;
+            --teal: #00B8A9;
+            --slate: #334155;
+            --light: #F4F7FB;
+            --navy: #102B4E
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            font: 16px/1.6 system-ui, -apple-system, Segoe UI, sans-serif;
+            color: var(--slate);
+            background: #fff
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .wrap {
+            max-width: 1150px;
+            margin: auto;
+            padding: 0 24px
+        }
+
+        .top {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 5;
+            border-bottom: 1px solid #e5edf3
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 76px;
+            gap: 20px
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--blue);
+            letter-spacing: -1px
+        }
+
+        .brand i {
+            font-style: normal;
+            color: var(--teal);
+            padding: 0 7px
+        }
+
+        .brand small {
+            font-size: 17px;
+            font-weight: 650;
+            color: var(--slate);
+            letter-spacing: 0
+        }
+
+        .links {
+            display: flex;
+            gap: 24px;
+            align-items: center
+        }
+
+        .links a:hover {
+            color: var(--blue)
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--blue);
+            color: white;
+            border-radius: 9px;
+            padding: 12px 22px;
+            font-weight: 700;
+            border: 2px solid var(--blue);
+            cursor: pointer
+        }
+
+        .btn:hover {
+            background: #08699f
+        }
+
+        .btn.alt {
+            background: transparent;
+            color: var(--blue)
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #f4f7fb 0%, #fff 65%);
+            padding: 100px 0
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.25fr .75fr;
+            align-items: center;
+            gap: 55px
+        }
+
+        .eyebrow {
+            color: #008d83;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            font-size: 13px
+        }
+
+        h1,
+        h2,
+        h3 {
+            line-height: 1.2;
+            color: var(--navy)
+        }
+
+        h1 {
+            font-size: clamp(40px, 5.4vw, 68px);
+            margin: 18px 0
+        }
+
+        h1 span {
+            color: var(--blue)
+        }
+
+        h2 {
+            font-size: clamp(29px, 3.4vw, 42px);
+            margin: 12px 0 20px
+        }
+
+        .lead {
+            font-size: 19px;
+            max-width: 650px
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px
+        }
+
+        .graphic {
+            background: #fff;
+            border: 1px solid #dbe8f0;
+            border-radius: 26px;
+            box-shadow: 0 20px 60px #102b4e12;
+            padding: 32px;
+            min-height: 330px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 18px
+        }
+
+        .screen {
+            border: 3px solid var(--blue);
+            border-radius: 14px;
+            overflow: hidden
+        }
+
+        .screen-head {
+            background: var(--blue);
+            height: 30px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 0 12px
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #fff
+        }
+
+        .screen-body {
+            padding: 25px;
+            color: var(--teal);
+            font-size: 43px;
+            font-weight: 800;
+            text-align: center
+        }
+
+        .bars {
+            display: flex;
+            gap: 8px
+        }
+
+        .bars span {
+            height: 10px;
+            border-radius: 5px;
+            background: #d9edf4;
+            flex: 1
+        }
+
+        .bars span:nth-child(2) {
+            background: var(--teal);
+            flex: 2
+        }
+
+        section {
+            padding: 82px 0
+        }
+
+        .intro {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 38px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px
+        }
+
+        .card {
+            padding: 30px;
+            border: 1px solid #dfe8ef;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 8px 25px #102b4e08
+        }
+
+        .card .number {
+            display: inline-grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #e4f8f5;
+            color: #008b80;
+            font-weight: 800
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin: 16px 0 8px
+        }
+
+        .muted {
+            background: var(--light)
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center
+        }
+
+        .check {
+            list-style: none;
+            padding: 0
+        }
+
+        .check li {
+            margin: 12px 0
+        }
+
+        .check li:before {
+            content: '✓';
+            color: #008b80;
+            font-weight: 900;
+            margin-right: 12px
+        }
+
+        .panel {
+            border-radius: 20px;
+            padding: 38px;
+            background: var(--navy);
+            color: #fff
+        }
+
+        .panel h3 {
+            color: #fff;
+            font-size: 28px
+        }
+
+        .panel strong {
+            color: #6ce3d6
+        }
+
+        .contact {
+            background: var(--light)
+        }
+
+        .contact-box {
+            background: white;
+            border-radius: 18px;
+            border: 1px solid #dde7ee;
+            padding: 32px;
+            max-width: 760px;
+            margin: auto;
+            text-align: center
+        }
+
+        .contact-box a {
+            color: var(--blue);
+            font-weight: 700;
+            text-decoration: underline
+        }
+
+        footer {
+            background: var(--navy);
+            color: #fff;
+            padding: 34px 0
+        }
+
+        .foot {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap
+        }
+
+        footer a {
+            color: #9df1e6
+        }
+
+        .menu {
+            display: none;
+            border: 1px solid #dce6ef;
+            background: white;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 19px
+        }
+
+        @media(max-width:780px) {
+            .hero {
+                padding: 60px 0
+            }
+
+            .hero-grid,
+            .two,
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .graphic {
+                min-height: 260px
+            }
+
+            .links {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 20px 24px;
+                flex-direction: column;
+                align-items: flex-start;
+                border-bottom: 1px solid #e5edf3
+            }
+
+            .links.open {
+                display: flex
+            }
+
+            .menu {
+                display: block
+            }
+
+            section {
+                padding: 60px 0
+            }
+
+            .nav {
+                min-height: 76px
+            }
+
+            .brand {
+                font-size: 20px
+            }
+
+            .brand small {
+                font-size: 15px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="wrap nav"><a class="brand" href="#home" aria-label="SKI Tech Solutions home">SKI<i>|</i><small>Tech
+                    Solutions</small></a><button class="menu" id="menu" aria-expanded="false" aria-controls="links"
+                aria-label="Toggle navigation">☰</button>
+            <nav class="links" id="links" aria-label="Main navigation"><a href="#home">Home</a><a
+                    href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a class="btn"
+                    href="#contact">Let's Talk</a></nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero" id="home">
+            <div class="wrap hero-grid">
+                <div>
+                    <div class="eyebrow">Welcome to SKI Tech Solutions</div>
+                    <h1>Building Your <span>Digital Future.</span></h1>
+                    <p class="lead">From modern websites to dependable software quality, custom applications, and
+                        practical IT guidance, we help businesses move forward with technology.</p>
+                    <div class="actions"><a class="btn" href="#services">Explore Our Services</a><a class="btn alt"
+                            href="#contact">Discuss Your Project</a></div>
+                </div>
+                <div class="graphic" aria-label="Stylized web development illustration" role="img">
+                    <div class="screen">
+                        <div class="screen-head"><span class="dot"></span><span class="dot"></span><span
+                                class="dot"></span></div>
+                        <div class="screen-body">&lt; / &gt;</div>
+                    </div>
+                    <div class="bars"><span></span><span></span><span></span></div>
+                    <div style="font-weight:750;color:var(--navy)">Design · Develop · Test · Improve</div>
+                </div>
+            </div>
+        </section>
+        <section id="services">
+            <div class="wrap">
+                <div class="intro">
+                    <div class="eyebrow">What we do</div>
+                    <h2>Technology services built around your goals</h2>
+                    <p>Practical digital solutions with a focus on usability, reliability, and business value.</p>
+                </div>
+                <div class="grid">
+                    <article class="card"><span class="number">01</span>
+                        <h3>Website Development</h3>
+                        <p>Modern, responsive business websites, redesigns, and e-commerce experiences tailored to your
+                            brand.</p>
+                    </article>
+                    <article class="card"><span class="number">02</span>
+                        <h3>Software Testing & QA</h3>
+                        <p>Functional, regression, integration, and automation testing to help deliver reliable
+                            software.</p>
+                    </article>
+                    <article class="card"><span class="number">03</span>
+                        <h3>Application Development</h3>
+                        <p>Custom web applications and business tools designed to simplify workflows and support growth.
+                        </p>
+                    </article>
+                    <article class="card"><span class="number">04</span>
+                        <h3>IT Consulting</h3>
+                        <p>Technology planning, quality improvement, and solution guidance aligned with your business
+                            needs.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="muted" id="about">
+            <div class="wrap two">
+                <div>
+                    <div class="eyebrow">About us</div>
+                    <h2>Your partner for purposeful technology</h2>
+                    <p>SKI Tech Solutions focuses on helping organizations build, test, and improve digital products. We
+                        bring a quality-first mindset to every project and aim for solutions that are clear,
+                        maintainable, and useful.</p>
+                    <ul class="check">
+                        <li>Business-focused approach</li>
+                        <li>Responsive, accessible design principles</li>
+                        <li>Quality-driven delivery</li>
+                        <li>Solutions tailored to your requirements</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h3>Have a project in mind?</h3>
+                    <p>Whether you need a new website, an application, QA support, or IT advice, let's start with your
+                        goals.</p>
+                    <p><strong>SKI Tech Solutions</strong><br>Building Your Digital Future.</p><a class="btn"
+                        href="#contact">Get in Touch</a>
+                </div>
+            </div>
+        </section>
+        <section class="contact" id="contact">
+            <div class="wrap">
+                <div class="intro">
+                    <div class="eyebrow">Contact</div>
+                    <h2>Let's build something valuable</h2>
+                    <p>Tell us what you're planning and how we can help.</p>
+                </div>
+                <div class="contact-box">
+                    <h3>Start a conversation</h3>
+                    <p>Reach us through our company LinkedIn page or visit our official domain for updated contact
+                        details.</p>
+                    <p><a href="https://www.linkedin.com/company/144301968/" target="_blank"
+                            rel="noopener noreferrer">Connect on LinkedIn ↗</a></p>
+                    <p><a href="https://skitechsolutions.in/" target="_blank"
+                            rel="noopener noreferrer">skitechsolutions.in ↗</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap foot"><span>© <span id="year"></span> SKI Tech Solutions. All rights
+                reserved.</span><span>Website Development · Software QA · Applications · IT Consulting</span></div>
+    </footer>
+    <script>const b = document.getElementById('menu'), n = document.getElementById('links'); b.addEventListener('click', () => { const v = n.classList.toggle('open'); b.setAttribute('aria-expanded', String(v)) }); n.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false') })); document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+
+</html>
